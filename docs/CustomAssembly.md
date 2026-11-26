@@ -5,7 +5,7 @@ Because I am not a huge fan of the syntax that Mano's Basic Computer uses for it
 
 Something else I will like to mention is that all examples appear to start with `ORG 100`, this is completely useless and actually wastes compute. What this does is it offsets the program in memory by 100 words and leaves the start with all `0x0000`, which executes the `AND` operator on the accumulator with the value in `0x000` which is `0x0000` and effectively clears the accumulator. Meaning when you place `ORG 100` at the start of the program, you are effectively calling clear on the accumulator 100 times before your program even runs.
 
-# Define Coroutine / Function
+# Define Simple Coroutine / Function
 ```asm
 ; Accumulator = Function Argument (unless specific memory addresses defined)
 FUNCTION_NAME: HEX 0000 ; Return Address
@@ -14,8 +14,10 @@ FUNCTION_NAME: HEX 0000 ; Return Address
 
     LDA RETURN_VALUE ; Function Return Value Should be placed in the accumulator
     BUN FUNCTION_NAME I ; Return
-
 ```
+> [!WARNING]
+> Simple functions / coroutines cannot be recursive natively and a custom runtime will be required to allow for recursion.
+> A custom function / coroutine setup is required to allow recursion, one can be created using the implementations of `examples/malloc.s` and/or `examples/stack.s`.
 
 # Pointer Offsets
 ```asm

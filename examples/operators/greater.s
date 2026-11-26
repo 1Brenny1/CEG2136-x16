@@ -1,0 +1,35 @@
+ORG 0
+BUN _Start
+
+CONST_1: DEC 1
+
+VAR_A: DEC 6
+VAR_B: DEC 5
+
+CHAR_T: HEX 54
+CHAR_F: HEX 46
+
+_Start:
+
+    ; VAR_A - VAR_B - 1
+    LDA VAR_B
+    CMA
+    ADD VAR_A
+
+    ; (VAR_A - VAR_B) >= 1
+    SPA
+    BUN FALSE
+    BUN TRUE
+
+TRUE:
+    LDA CHAR_T
+    OUT
+    BUN _END
+
+FALSE:
+    LDA CHAR_F
+    OUT
+    BUN _END
+
+_END:
+    HLT

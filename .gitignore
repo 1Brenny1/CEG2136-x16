@@ -1,3 +1,5 @@
 /build
 /.VSCodeCounter
 /**/*.x16
+/**/*.hex
+/**/*.dump
