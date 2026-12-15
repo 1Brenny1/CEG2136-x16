@@ -192,7 +192,7 @@ func (cpu *CPU) ExecuteRegisterReferenceInstructions() {
 		}
 
 	case INSTR_SNA:
-		if cpu.AC&0x8000 == 0x0001 {
+		if cpu.AC&0x8000 == 0x8000 {
 			cpu.PC = (cpu.PC + 0x001) & Mask12
 		}
 

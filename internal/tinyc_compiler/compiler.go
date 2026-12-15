@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"x16/internal/tinyc_compiler/assembler"
 	"x16/internal/tinyc_compiler/lexer"
+	"x16/internal/tinyc_compiler/optimizer"
 	"x16/internal/tinyc_compiler/parser"
 	"x16/internal/tinyc_compiler/preprocessor"
 )
@@ -48,7 +49,23 @@ func Compile(source string) (string, error) {
 
 	fmt.Println(string(bytes))
 
-	assembler := assembler.New(*program)
+	optimizer := optimizer.New(*program)
+
+	optimizedProgram, err := optimizer.Optimize()
+	if err != nil {
+		return "", err
+	}
+
+	fmt.Println("Optimized Output:")
+
+	bytes, err = json.Marshal(optimizedProgram)
+	if err != nil {
+		return "", nil
+	}
+
+	fmt.Println(string(bytes))
+
+	assembler := assembler.New(*optimizedProgram)
 
 	assembly, err := assembler.Assemble()
 	if err != nil {
